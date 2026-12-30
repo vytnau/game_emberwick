@@ -39,6 +39,7 @@ test('every room stays within the high quality limits, and automatic quality ste
     assert.ok(room.calls <= 250 && room.triangles <= 450_000, `${jump}: ${room.calls} calls, ${room.triangles} triangles`);
   }
   // this test machine draws without a graphics card, so 'auto' must give up detail
+  await page.context().close(); // one machine, one window drawing at a time
   const slow = await env.open({ quality: 'auto', width: 960, height: 540 });
   await join_(slow, 'juno');
   await slow.waitForFunction(() => window.__game.world.view.level > 0, null, { timeout: 120000 });
