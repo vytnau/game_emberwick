@@ -16,7 +16,7 @@ export default {
     { id: 's1', enter: s => say(s, 'c1.intro'), update: s => s.stepT >= 4 },
     { id: 's2', enter: s => say(s, 'c1.mitten'), update: s => has(s).taken, skip: s => { s.ch.taken = true; s.mitten = true; } },
     { id: 's3', enter: s => say(s, 'c1.prints', 'c1.dark'), update: s => s.ch.next >= C1.prints.length, skip: s => { s.ch.next = 7; s.ch.lit = [true, true, true]; } },
-    { id: 's4', enter: s => say(s, 'c1.giggle'), update: s => present(s).some(p => canHelp(s, p) && dist(p, C1.trunkSpot) <= 1.6) },
+    { id: 's4', enter(s) { say(s, 'c1.giggle'); emit(s, 'giggle', C1.trunk); }, update: s => present(s).some(p => canHelp(s, p) && dist(p, C1.trunkSpot) <= 1.6) },
     { id: 's5', enter(s) { s.puff.vis = 'ears'; say(s, 'c1.wave'); }, update: s => s.ch.waved },
     {
       id: 's6',
