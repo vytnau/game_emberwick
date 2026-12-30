@@ -39,9 +39,10 @@ export function buildLamp() {
   const halo = dynamic(at(glow('#ffb84f', 6.5, 0.3), 0, 3, 0));
   lamp.add(halo);
   s.add(lamp);
-  const inner = point('#ffc06a', 8, 22, [0, 2.9, 0], true, 1024);
+  // no shadow from the lamp itself: its cube map left a hard edge across the floor
+  const inner = point('#ffc06a', 8, 22, [0, 2.9, 0]);
   s.add(inner);
-  const beams = dynamic(grp(...[[1.32, 1], [1.32 + Math.PI, 0.8]].map(([a, o]) => { const b = shaft(26, 1, 3.2, '#ffdb93', 0.9 * o); b.position.set(0, 3.05, 0); b.rotation.set(0, 0, Math.PI / 2); const w = grp(b); w.rotation.y = a; return w; })));
+  const beams = dynamic(grp(...[[1.32, 1], [1.32 + Math.PI, 0.8]].map(([a, o]) => { const b = shaft(26, 1, 3.2, '#ffdb93', 0.6 * o); b.position.set(0, 3.05, 0); b.rotation.set(0, 0, Math.PI / 2); const w = grp(b); w.rotation.y = a; return w; })));
   s.add(beams);
   // moonlight keeps everything visible while the lamp sleeps
   const moon = new THREE.DirectionalLight('#9cc8dc', 1.3);
@@ -128,8 +129,8 @@ export function buildLamp() {
       const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
       const level = Math.max(awake, lit * 0.12 + 0.15 * (0.6 + 0.4 * breath));
       lens.emissiveIntensity = 0.02 + level * 0.12;
-      halo.userData.sprite.opacity = 0.05 + level * 0.18;
-      inner.intensity = 6 + level * 26;
+      halo.userData.sprite.opacity = 0.05 + level * 0.07;
+      inner.intensity = 5 + level * 18;
       heart.scale.setScalar(4.2 * (0.25 + 0.75 * level));
       lamp.scale.setScalar(1 + Math.sin(Math.PI * Math.min(1, awake)) * 0.06);
       beams.visible = far.visible = awake > 0.3;

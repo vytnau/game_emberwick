@@ -4,7 +4,10 @@ import { THREE, softDot, fogTex } from './lib.js';
 const MAX = 700;
 const VERT = `attribute vec3 iPos; attribute vec3 iShape; attribute vec4 iColor; varying vec2 vUv; varying vec4 vColor; varying float vDepth;
 void main(){ vUv = uv; vColor = iColor; vec4 mv = viewMatrix * vec4(iPos, 1.0); float c = cos(iShape.z), s = sin(iShape.z);
-vec2 p = position.xy * iShape.xy; mv.xy += vec2(c*p.x - s*p.y, s*p.x + c*p.y); vDepth = -mv.z; gl_Position = projectionMatrix * mv; }`;
+vec2 p = position.xy * iShape.xy; vDepth = -mv.z; float nearer = max(0.6, 1.0 - min(iShape.x * 0.5, 3.0) / vDepth);
+mv.xy += vec2(c*p.x - s*p.y, s*p.x + c*p.y);
+// a big glow is depth-tested a little nearer (same place on screen), so the floor doesn't cut a hard edge into it
+mv.xyz *= nearer; gl_Position = projectionMatrix * mv; }`;
 const FRAG = `uniform sampler2D map; uniform vec3 fogColor; uniform float fogNear, fogFar, additive; varying vec2 vUv; varying vec4 vColor; varying float vDepth;
 void main(){ vec4 t = texture2D(map, vUv); float f = smoothstep(fogNear, fogFar, vDepth); vec3 c = vColor.rgb * t.rgb; float a = vColor.a * t.a;
 if (additive > 0.5) a *= 1.0 - f; else c = mix(c, fogColor, f); gl_FragColor = vec4(c, a); }`;

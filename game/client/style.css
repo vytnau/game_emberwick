@@ -138,3 +138,4 @@ h1,h2,p{margin:0}
 @media (orientation:portrait) and (max-width:600px){.turn{display:flex}.turn .phone{transform-origin:100px 100px;animation:turn 2.4s ease-in-out infinite}}
 @keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){.fog{transform:none}.turn .phone{animation:none!important}}
+.book figure:first-child{background:linear-gradient(to right,#e9dfc3 45%,#c9d8d4 75%,#9fbcbc)}

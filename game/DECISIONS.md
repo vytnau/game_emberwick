@@ -36,3 +36,18 @@ Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works 
 - Menu screens are one 1920 × 1080 page that always fits the window whole; on other shapes the same picture, blurred, fills the sides. Controls grow to at least 64 px.
 - The version label sits in the bottom left corner of every screen, where no control is.
 - Keyboard keepers use Space or Enter: the chosen spell goes to the nearest thing that wants a spell.
+
+## Rooms compared with the designs
+
+Each room was compared with its picture twice, at 1920 × 1080 and also at 1024 × 768.
+
+| Room | Fixed | Still different |
+|---|---|---|
+| Dormitory | Characters and unlit lanterns were too dim or looked lit; halo rings were hidden under the rug | Fewer small objects and fur tufts |
+| Staircase | Too dark; exposure raised | Still a little darker than the picture; the floor pieces are flat colours with a sign |
+| Library | Foglings walked in from the middle of the water | Water and ice are simpler; shy moths only shine when they peek |
+| Music room | Foglings started in the wrong place | A rug under the start spot |
+| Lamp room | A hard edge across the floor (a glow cut by the floor); party light washed everything out; Nell and Ivo stood in one spot | The party is still brighter near the lamp than in the picture |
+
+- **Name labels** of characters standing still hide after 8 s, so a screenshot taken later shows none.
+- **Low quality** uses plain boxes and fewer sides on round things, to stay under 200 000 triangles.

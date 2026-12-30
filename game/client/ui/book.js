@@ -34,7 +34,7 @@ function draw() {
   // Nell walks after a small fogling into the fog; Nell with only one green mitten
   const pages = [
     picture(renderer, scene => { nell(scene, -0.65, 1.1, 'walk'); const f = makeFogling('rose', { size: 0.6, tufts: 600 }); f.group.position.set(0.85, 0.1, -0.4); f.group.rotation.y = 0.9; scene.add(f.group); }),
-    picture(renderer, scene => { nell(scene, -0.15, -0.2, 'wave'); const m = mitten(2.6); m.position.set(0.85, 1.05, 0.3); scene.add(m); }),
+    picture(renderer, scene => { nell(scene, -0.4, -0.2, 'wave'); const m = mitten(2.6); m.position.set(0.6, 1.05, 0.3); scene.add(m); }),
   ];
   renderer.dispose();
   renderer.forceContextLoss();

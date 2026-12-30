@@ -22,3 +22,25 @@ test('fog between places, reduced motion and a phone held upright', { timeout: 3
   assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.fog')).transform), 'none');
   assert.deepEqual(env.errors, []);
 });
+
+// what a room may cost on the graphics card at high quality (spec section 7)
+test('every room stays within the high quality limits, and automatic quality steps down on a slow machine', { timeout: 600000 }, async t => {
+  const env = await setup({ speed: 1 });
+  t.after(env.close);
+  const page = await env.open({ quality: 'high' });
+  await join_(page, 'helper');
+  const view = () => page.evaluate(() => ({ key: window.__game.world.key, level: window.__game.world.view.level, ...window.__game.world.view.stats }));
+  for (const jump of ['c1.s3', 'c2.s3', 'c3.s2', 'c4.s4', 'c5.s6']) {
+    await page.evaluate(j => window.__game.send({ t: 'test', jump: j }), jump);
+    await page.waitForFunction(key => window.__game.world.key === key && window.__game.world.view.stats.calls > 0, jump.split('.')[0]);
+    await page.waitForTimeout(3000);
+    const room = await view();
+    t.diagnostic(JSON.stringify(room));
+    assert.ok(room.calls <= 250 && room.triangles <= 450_000, `${jump}: ${room.calls} calls, ${room.triangles} triangles`);
+  }
+  // this test machine draws without a graphics card, so 'auto' must give up detail
+  const slow = await env.open({ quality: 'auto', width: 960, height: 540 });
+  await join_(slow, 'juno');
+  await slow.waitForFunction(() => window.__game.world.view.level > 0, null, { timeout: 120000 });
+  assert.deepEqual(env.errors, []);
+});
