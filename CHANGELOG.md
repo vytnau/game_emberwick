@@ -7,6 +7,11 @@
 - Lithuanian and English, touch, mouse and keyboard controls, generated sounds and music.
 - Docker image, Compose file, `scripts/deploy.sh` and a systemd unit.
 
+## [0.1.1] - 2026-12-30
+
+### Changed
+- README now describes what the project is. The build instructions were removed from it.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added
