@@ -36,6 +36,9 @@ for (const lang of ['lt', 'en']) {
     await sleep(3000);
     for (const { page } of players) await page.waitForSelector('.again:visible');
     await onLoop(env.server.room.state);
+    // a keeper's spell at the party is a toy: light makes fireworks
+    await players[1].page.keyboard.press('1');
+    await players[1].page.waitForFunction(() => window.__game.audio.played.some(s => (s.name || s) === 'firework'));
     t.diagnostic(JSON.stringify(rooms));
     for (const [key, room] of Object.entries(rooms)) {
       assert.ok(room.calls <= LIMIT.calls, `${key} draw calls ${room.calls}`);

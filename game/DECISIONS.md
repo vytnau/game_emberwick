@@ -35,6 +35,7 @@ Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works 
 - The title and choosing screens use the pictures from `designs/art` as they are, instead of live 3D rooms. They look exactly like the design and cost nothing on a slow laptop.
 - Menu screens are one 1920 × 1080 page that always fits the window whole; on other shapes the same picture, blurred, fills the sides. Controls grow to at least 64 px.
 - The version label sits in the bottom left corner of every screen, where no control is.
+- At the party a keeper's spell button or key casts at once into the air (fireworks, snow, swinging flags); Space still dances, waves or blows candles.
 - Keyboard keepers use Space or Enter: the chosen spell goes to the nearest thing that wants a spell.
 
 ## Rooms compared with the designs

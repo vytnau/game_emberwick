@@ -66,7 +66,10 @@ const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const spells = () => ['light', 'move', 'freeze'].slice(0, state.actors?.spells || 1);
 
 function selectSpell(name) {
-  if (spells().includes(name)) local.spell = name;
+  if (!spells().includes(name)) return;
+  local.spell = name;
+  // at the party a chosen spell goes straight into the air, as a toy
+  if (playing() && state.objects?.party && own().char !== 'helper') send({ t: 'cast', spell: name, target: 'air' });
 }
 function actButton() {
   const p = own();

@@ -139,3 +139,9 @@ h1,h2,p{margin:0}
 @keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 @media (prefers-reduced-motion:reduce){.fog{transform:none}.turn .phone{animation:none!important}}
 .book figure:first-child{background:linear-gradient(to right,#e9dfc3 45%,#c9d8d4 75%,#9fbcbc)}
+/* a phone on its side: the settings in two columns, so nothing is cut off */
+@media (max-height:500px){
+.panel{width:96vw;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;align-content:center}
+.panel h1,.panel .ask,.panel>.row,.panel>.gold.wide{grid-column:1/-1}
+.panel input[type=range]{width:60%}
+}
