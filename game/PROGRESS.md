@@ -6,8 +6,8 @@
 | M1 game rules | done: robot players finish with all five setups, 50 seeds each |
 | M2 network and saving | done |
 | M3 dormitory | done |
-| M4 interface | todo |
-| M5 chapter 1 | todo |
+| M4 interface | done |
+| M5 chapter 1 | done |
 | M6 chapters 2–5 and party | todo |
 | M7 polish | todo |
 | M8 release | todo |

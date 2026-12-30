@@ -33,7 +33,7 @@ export function createActors() {
   }
 
   // where(p) gives the position to draw: the own player is predicted, the others are smoothed
-  function update({ players, puffState, chapter, objects, peek, where, t, dt, low }) {
+  function update({ players, puffState, chapter, objects, peek, where, onStep, t, dt, low }) {
     const seen = new Set();
     for (const p of players) {
       if (!p.char || !p.connected) continue;
@@ -44,7 +44,11 @@ export function createActors() {
       a.moving = (a.moving || 0) * 0.7 + Math.min(speed, 5) * 0.3;
       a.walking = a.moving > 0.25;
       a.facing = turnTo(a.facing, at.facing, 1 - Math.exp(-dt * 14));
-      if (a.walking) a.phase += dt * Math.PI * (p.char === 'helper' ? 2.9 : 2.1);
+      if (a.walking) {
+        const before = Math.floor(a.phase / Math.PI);
+        a.phase += dt * Math.PI * (p.char === 'helper' ? 2.9 : 2.1);
+        if (Math.floor(a.phase / Math.PI) !== before) onStep?.(p, chapter ? floorY(chapter, a.x, a.z) : 0);
+      }
       if (p.anim !== a.anim) { a.anim = p.anim; a.animT = 0; }
       a.animT += dt;
       const y = chapter ? floorY(chapter, a.x, a.z) : 0;

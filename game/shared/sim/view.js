@@ -35,7 +35,7 @@ export function view(s, pid) {
     objects: playing
       ? {
         ...chapter.view(s, sees),
-        items: items(s).filter(i => sees || !SECRET_ITEMS.test(i.id)).map(i => ({ id: i.id, x: round(i.x), y: round(i.y ?? 0), z: round(i.z), spell: i.spell || null, pick: i.pick })),
+        items: items(s).filter(i => sees || !SECRET_ITEMS.test(i.id)).map(i => ({ id: i.id, x: round(i.x), y: round(i.y ?? 0), z: round(i.z), spell: i.spell || null, who: i.who || 'keeper', pick: i.pick })),
       }
       : null,
   };

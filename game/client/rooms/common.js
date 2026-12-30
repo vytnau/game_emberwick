@@ -18,7 +18,11 @@ export const wallTop = (full, lo = 0.5) => a => { const d = Math.abs(a) / D; ret
 
 export const dynamic = o => { o.userData.dynamic = true; return o; };
 export const extra = light => { light.userData.extra = true; return light; }; // switched off on low quality
-export const lowLights = scene => low => scene.traverse(o => { if (o.isLight && o.userData.extra) o.visible = !low; });
+export const lowLights = scene => low => scene.traverse(o => {
+  if (!o.isLight) return;
+  if (o.userData.extra) o.visible = !low;
+  if (o.isHemisphereLight) { o.userData.base ??= o.intensity; o.intensity = o.userData.base * (low ? 1.6 : 1); }
+});
 
 export const SIGN = { circle: '#d2553b', star: '#efb93a', moon: '#4a90c4', heart: '#6fa54a' };
 export function signTex(k, bg = SIGN[k], fg = '#fff4d8') {

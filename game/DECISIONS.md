@@ -29,3 +29,10 @@ Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works 
 - Static parts of a room are merged per material after the room is built; glows and fog are drawn by one batched sprite layer.
 - While only Puff's ears show (chapter 1), Puff is drawn behind the red trunk, although the rules keep the hiding spot beside it.
 - Players appear facing the camera. A player who joins late appears left or right of the helper.
+
+## Interface
+
+- The title and choosing screens use the pictures from `designs/art` as they are, instead of live 3D rooms. They look exactly like the design and cost nothing on a slow laptop.
+- Menu screens are one 1920 × 1080 page that always fits the window whole; on other shapes the same picture, blurred, fills the sides. Controls grow to at least 64 px.
+- The version label sits in the bottom left corner of every screen, where no control is.
+- Keyboard keepers use Space or Enter: the chosen spell goes to the nearest thing that wants a spell.
