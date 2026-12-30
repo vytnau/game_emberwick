@@ -1,0 +1,9 @@
+{
+  "name": "emberwick-reference",
+  "private": true,
+  "type": "module",
+  "description": "The Three.js code that rendered every picture in ../designs. Reference for looks, not the game itself.",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "three": "0.180.0" },
+  "devDependencies": { "esbuild": "^0.25.0", "playwright": "^1.55.0" }
+}
