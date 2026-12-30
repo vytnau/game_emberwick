@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0] - 2026-12-30
+
+### Added
+- The Emberwick game in `game/`: five chapters and a party, for one helper and keepers on the home network.
+- Lithuanian and English, touch, mouse and keyboard controls, generated sounds and music.
+- Docker image, Compose file, `scripts/deploy.sh` and a systemd unit.
+
 ## [0.1.0] - 2026-12-30
 
 ### Added

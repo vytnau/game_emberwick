@@ -1,6 +1,7 @@
 // What lies over the room while playing: chapter name, little lights, name labels, speech bar, button and spells.
 import { h, set, toggle } from './dom.js';
-import { icon, flame, mitten, spell, portrait } from './icons.js';
+import { icon, flame, mitten, spell, portrait, sign } from './icons.js';
+import { SIGN } from '../rooms/common.js';
 import { t } from '../i18n.js';
 import { LINES } from '../../shared/sim/lines.js';
 import { CHARACTERS } from '../world/people.js';
@@ -21,12 +22,14 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
   const bar = h('div', { class: 'speech off', onclick: e => { if (!e.target.closest('button')) onSkip(); } }, face, words, replay);
   const aloud = h('div', { class: 'aloud off' }, h('span', { html: icon('speaker') }), h('b', {}));
   const button = h('button', { type: 'button', class: 'big', onclick: onAct, html: icon('hand') });
-  const spells = SPELLS.map((name, i) => h('button', { type: 'button', class: 'spell', onclick: () => onSpell(name) }, h('span', { class: 'ring' }), h('kbd', {}, String(i + 1)), h('b', {})));
+  const spells = SPELLS.map((name, i) => h('button', { type: 'button', class: 'spell', onclick: () => onSpell(name) }, h('span', { class: 'ring' }), h('span', { class: 'name' }, h('kbd', {}, String(i + 1)), h('b', {}))));
   const wheel = h('div', { class: 'spells' }, ...spells);
   const again = h('button', { type: 'button', class: 'again gold off', onclick: onAgain });
   const away = h('div', { class: 'note away off', role: 'status' });
   const hint = h('div', { class: 'note hint off' });
-  const root = h('div', { class: 'hud' }, labels, chapter, lights, glove, gear, away, hint, aloud, bar, button, wheel, again);
+  const bubble = h('div', { class: 'bubble off', role: 'img' });
+  let bubbleSign = '';
+  const root = h('div', { class: 'hud' }, labels, bubble, chapter, lights, glove, gear, away, hint, aloud, bar, button, wheel, again);
 
   let shown = null, shownAt = 0, newest = 0, chapterNow = 0, chapterAt = 0, lit = -1, iconNow = 'hand', spellKey = '';
   const tags = new Map(), still = new Map();
@@ -93,7 +96,7 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
           b.disabled = !learned;
           b.setAttribute('aria-pressed', String(on));
           b.setAttribute('aria-label', t('spell.' + name));
-          set(b.lastChild, t('spell.' + name));
+          set(b.lastChild.lastChild, t('spell.' + name));
         });
       }
     }
@@ -108,6 +111,14 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
     toggle(hint, 'off', !teach);
     if (teach) set(hint, `${t('hint.move')} · ${t(helper ? 'hint.button' : 'hint.spell')}`);
     drawLabels(m);
+    // the picture Puff shows: only the little helper gets it
+    toggle(bubble, 'off', !m.bubble);
+    if (m.bubble) {
+      if (bubbleSign !== m.bubble.sign) { bubbleSign = m.bubble.sign; bubble.innerHTML = sign(bubbleSign, SIGN[bubbleSign]); }
+      bubble.setAttribute('aria-label', t('sign.' + bubbleSign));
+      const p = m.project(m.bubble.x, 1.7, m.bubble.z);
+      if (p) bubble.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`;
+    }
   }
 
   // names above the heads; they hide when somebody has stood still for a while

@@ -33,15 +33,18 @@ export const grp = (...k) => { const g = new THREE.Group(); k.flat().forEach(x =
 export const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
 // angle a: 0 = back wall, grows to the right; object faces the room centre
 export const place = (o, r, a, y = 0) => at(o, r * Math.sin(a), y, -r * Math.cos(a), -a);
-export const box = (w, h, d, c, p, r, b = .03) => mesh(new RoundedBoxGeometry(w, h, d, 1, Math.min(b, w / 2.1, h / 2.1, d / 2.1)), c, p, r);
-export const cyl = (r1, r2, h, c, p, r, n = 20, open = false) => mesh(new THREE.CylinderGeometry(r1, r2, h, n, 1, open), c, p, r);
-export const sph = (r, c, p, s = 1, n = 24) => mesh(new THREE.SphereGeometry(r, n, n * .75 | 0), c, p, [0, 0, 0], s);
+// Low quality builds the same rooms from fewer triangles (set before a room is built).
+export const detail = { low: false };
+const seg = n => (detail.low ? Math.max(4, Math.round(n * .6)) : n);
+export const box = (w, h, d, c, p, r, b = .03) => mesh(detail.low ? new THREE.BoxGeometry(w, h, d) : new RoundedBoxGeometry(w, h, d, 1, Math.min(b, w / 2.1, h / 2.1, d / 2.1)), c, p, r);
+export const cyl = (r1, r2, h, c, p, r, n = 20, open = false) => mesh(new THREE.CylinderGeometry(r1, r2, h, seg(n), 1, open), c, p, r);
+export const sph = (r, c, p, s = 1, n = 24) => mesh(new THREE.SphereGeometry(r, seg(n), seg(n * .75 | 0)), c, p, [0, 0, 0], s);
 export const lathe = (pts, c, n = 28) => mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), n), c);
 export const fx = o => { o.traverse(k => { k.userData.fx = true; k.castShadow = k.receiveShadow = false; }); return o; };
-export const tube = (pts, r, c, n = 40) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, 8), c);
+export const tube = (pts, r, c, n = 40) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), seg(n), r, detail.low ? 4 : 8), c);
 export function limb(a, b, r, c) {
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), L = A.distanceTo(B);
-  const o = mesh(new THREE.CapsuleGeometry(r, L, 6, 12), c); o.position.copy(A).lerp(B, .5);
+  const o = mesh(new THREE.CapsuleGeometry(r, L, detail.low ? 2 : 6, seg(12)), c); o.position.copy(A).lerp(B, .5);
   o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); return o;
 }
 const col = new THREE.Color();
@@ -57,7 +60,7 @@ export function inst(geo, mat, items) { // items: {p,r,s,c}
   m.castShadow = m.receiveShadow = true; return m;
 }
 let _unit, _book;
-const unitBox = () => (_unit ||= new RoundedBoxGeometry(1, 1, 1, 1, .07));
+const unitBox = () => (detail.low ? bookGeo() : (_unit ||= new RoundedBoxGeometry(1, 1, 1, 1, .07)));
 const bookGeo = () => (_book ||= new THREE.BoxGeometry(1, 1, 1));
 
 // round lighthouse wall, built of whitewashed blocks. top(a) gives wall height at angle a
@@ -102,7 +105,7 @@ export function ringFloor({ r0, r1, y = 0, a0 = -180 * D, a1 = 180 * D, step = 5
   const g = grp(), n = Math.max(1, Math.round((a1 - a0) / step)), st = (a1 - a0) / n;
   const s = new THREE.Shape(), e = .006;
   s.absarc(0, 0, r1, Math.PI / 2 - st / 2 + e, Math.PI / 2 + st / 2 - e, false); s.absarc(0, 0, r0, Math.PI / 2 + st / 2 - e * 2, Math.PI / 2 - st / 2 + e * 2, true); s.closePath();
-  const geo = new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: true, bevelSize: .015, bevelThickness: .015, bevelSegments: 1, curveSegments: 4 });
+  const geo = new THREE.ExtrudeGeometry(s, { depth: th, bevelEnabled: !detail.low, bevelSize: .015, bevelThickness: .015, bevelSegments: 1, curveSegments: 4 });
   geo.rotateX(-Math.PI / 2); // shape +y -> -z, so angle 0 = back
   const it = []; for (let i = 0; i < n; i++) it.push({ p: [0, y - th, 0], r: [0, -(a0 + (i + .5) * st), 0], c: vary(color, .045, .008) });
   g.add(inst(geo, M('#fff', { rough: .7 }), it)); return g;

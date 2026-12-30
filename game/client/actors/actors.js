@@ -1,5 +1,5 @@
 // The players and Puff, placed where the server says.
-import { THREE } from '../world/lib.js';
+import { THREE, glow } from '../world/lib.js';
 import { makeStudent, CHARACTERS } from '../world/people.js';
 import { makeFogling } from '../world/fogling.js';
 import { ring } from '../rooms/common.js';
@@ -21,7 +21,10 @@ export function createActors() {
     const figure = makeStudent(p.char);
     const halo = ring(CHARACTERS[p.char].ring, p.char === 'helper' ? 0.5 : 0.55);
     group.add(figure.group, halo);
-    a = { char: p.char, figure, halo, x: p.x, z: p.z, facing: p.facing, phase: 0, anim: null, animT: 0, seed: (p.id * 1.7) % 7, walking: false };
+    const carried = glow('#ffd98a', 0.9, 0.9);
+    carried.position.set(0, 0.98, 0.34);
+    figure.body.add(carried);
+    a = { char: p.char, figure, halo, carried, x: p.x, z: p.z, facing: p.facing, phase: 0, anim: null, animT: 0, seed: (p.id * 1.7) % 7, walking: false };
     people.set(p.id, a);
     return a;
   }
@@ -29,6 +32,7 @@ export function createActors() {
     const a = people.get(id);
     if (!a) return;
     group.remove(a.figure.group, a.halo);
+    a.figure.body.remove(a.carried);
     people.delete(id);
   }
 
@@ -55,6 +59,7 @@ export function createActors() {
       a.figure.group.position.set(a.x, y, a.z);
       a.figure.group.rotation.y = a.facing;
       a.halo.position.set(a.x, y + 0.055, a.z);
+      a.carried.visible = !!p.carry;
       pose(a.figure, { walking: a.walking, phase: a.phase, anim: a.anim, animT: a.animT, holding: p.holding, carry: p.carry, t, seed: a.seed }, dt);
     }
     for (const id of people.keys()) if (!seen.has(id)) remove(id);

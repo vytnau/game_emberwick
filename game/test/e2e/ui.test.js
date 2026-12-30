@@ -35,7 +35,7 @@ test('the keyboard alone can choose, walk and pause', { timeout: 180000 }, async
   await page.waitForSelector('.screen.choose');
   await page.focus('.spot.helper');
   await page.keyboard.press('Enter');
-  await page.focus('.start');
+  await page.focus('.start:enabled'); // waits until the chosen character is shown
   await page.keyboard.press('Enter');
   await page.waitForSelector('.hud:not([hidden])');
   const at = () => env.server.room.state.players.find(p => p.char === 'helper');

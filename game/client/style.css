@@ -114,8 +114,9 @@ h1,h2,p{margin:0}
 .spell .ring{display:block;width:calc(var(--spell)*.7);height:calc(var(--spell)*.7)}
 .spell.on .ring{width:calc(var(--spell)*.86);height:calc(var(--spell)*.86)}
 .spell-ring{width:100%;height:100%;display:block}
-.spell kbd{position:absolute;top:0;left:max(0px,14*var(--u));min-width:max(22px,34*var(--u));background:var(--text);color:var(--dark);border-radius:6px;font-family:inherit;font-size:16px;font-weight:700;line-height:22px}
-.spell b{font-size:max(16px,25*var(--u));font-weight:500;background:var(--plate);border-radius:6px;padding:0 8px}
+.spell .name{display:flex;align-items:center;gap:max(3px,8*var(--u));background:var(--plate);border-radius:6px;padding:2px max(3px,6*var(--u))}
+.spell kbd{min-width:max(18px,30*var(--u));background:var(--text);color:var(--dark);border-radius:5px;font-family:inherit;font-size:16px;font-weight:700;line-height:22px}
+.spell b{font-size:max(16px,25*var(--u));font-weight:500}
 .spell.on b{color:var(--gold)}
 .spell.jump{animation:jump .5s ease-in-out 2}
 .spell.jump .ring{filter:drop-shadow(0 0 14px var(--gold))}
@@ -125,3 +126,15 @@ h1,h2,p{margin:0}
 .note.away{top:calc(250*var(--u))}
 
 @media (prefers-reduced-motion:reduce){.floor,.arrive,.spell.jump,.loading .grow{animation:none}}
+.bubble{position:absolute;left:0;top:0;width:max(72px,150*var(--u))}
+.bubble svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.book{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(9,36,42,.55);padding:4vmin;gap:2vmin;z-index:2}
+.book figure{margin:0;width:min(42vw,62vh);aspect-ratio:7/8;background:#e9dfc3;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5),inset 0 0 60px rgba(120,90,50,.45);display:flex;align-items:flex-end}
+.book img{width:100%;height:100%;object-fit:contain}
+.fog{position:fixed;inset:-20%;z-index:6;pointer-events:none;opacity:0;transform:translateX(-8%);transition:opacity .4s ease,transform .4s ease;background:radial-gradient(60% 55% at 30% 40%,#bfdcd8 0,transparent 70%),radial-gradient(55% 60% at 72% 62%,#a9cbca 0,transparent 70%),#7fa8aa}
+.fog.on{opacity:1;transform:none}
+.turn{display:none;position:fixed;inset:0;z-index:7;background:#0d262c;align-items:center;justify-content:center}
+.turn svg{width:55vmin;height:55vmin}
+@media (orientation:portrait) and (max-width:600px){.turn{display:flex}.turn .phone{transform-origin:100px 100px;animation:turn 2.4s ease-in-out infinite}}
+@keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.fog{transform:none}.turn .phone{animation:none!important}}

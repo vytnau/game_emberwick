@@ -51,6 +51,7 @@ function sound(e) {
 
 function handle(e) {
   sound(e);
+  world.event(e, state);
   if (e.kind === 'line' && own() && local.stage === 'game') ui.hud.hear(e, own(), state.players, performance.now() / 1000);
   if (e.kind === 'wrongSpell') { local.spell = e.spell; local.nudge = e.spell; local.nudgeUntil = performance.now() / 1000 + 1; }
   if (e.kind === 'reset') { local.stage = 'title'; local.pressedStart = false; local.picked = null; local.paused = false; ui.hud.reset(); }
@@ -133,6 +134,22 @@ function start() {
   send({ t: 'pick', char, name });
 }
 
+// Never a hard cut: the fog covers the old place, then clears from the new one (0.8 s together).
+let shownPlace = 'loading', fogUntil = 0;
+function foggy(time) {
+  const now = !(welcome && state.screen) ? 'loading' : local.stage !== 'game' ? local.stage : state.screen === 'map' ? 'map' : 'c' + state.ch;
+  if (now === shownPlace || shownPlace === 'loading') {
+    if (fogUntil) { fogUntil = 0; ui.fog(false); }
+    shownPlace = now;
+    return true;
+  }
+  if (!fogUntil) { fogUntil = time + 0.4; ui.fog(true); }
+  if (time < fogUntil) return false;
+  shownPlace = now; fogUntil = 0;
+  requestAnimationFrame(() => ui.fog(false));
+  return true;
+}
+
 // ---- which screen is shown ----
 function screens(now) {
   const s = ui.screens, lang = settings.lang;
@@ -175,16 +192,18 @@ function screens(now) {
 }
 
 function tags(body) {
-  return state.players.filter(p => p.char && p.connected).map(p => {
+  const others = world.room?.labels?.(who => t('name.' + who)) || [];
+  return others.concat(state.players.filter(p => p.char && p.connected).map(p => {
     const figure = world.actors.at(p.id), at = p.id === me && body ? body : figure || p;
     return { id: p.id, name: p.name || t('name.' + p.char), color: ui.hud.color(p.char), x: at.x, z: at.z, y: figure?.figure.height ?? 2 };
-  });
+  }));
 }
 
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000), time = now / 1000;
   last = now;
+  if (!foggy(time)) return;
   screens(time);
   const inRoom = local.stage === 'game' && state.screen === 'play' && !!own();
   if (inRoom && world.key !== 'c' + state.ch) { world.view.newChapter(); predictor.reset(); }
@@ -192,13 +211,16 @@ function frame(now) {
   viewBox.hidden = !inRoom;
   if (!inRoom) {
     audio.setMusic(0, false); audio.humming(false); audio.moth(0, 0);
+    ui.book(false);
     return;
   }
   const mine = own(), body = predictor.step(mine, state, local.paused ? null : dir, dt);
-  world.frame({ players: state.players, puffState: state.actors.puff, chapter: state.ch, objects: state.objects, step: state.step, glow: state.actors.glow, onStep: (p, height) => audio.play('step', { surface: state.ch === 5 ? 'stone' : height < 0 ? 'ice' : 'wood', volume: p.id === me ? 1 : 0.4 }), where: p => (p.id === me ? body : smoother.at(p, time)) }, body, dt, time);
+  world.frame({ players: state.players, puffState: state.actors.puff, chapter: state.ch, objects: state.objects, step: state.step, glow: state.actors.glow, stepT: state.stepT, onStep: (p, height) => audio.play('step', { surface: state.ch === 5 ? 'stone' : height < 0 ? 'ice' : 'wood', volume: p.id === me ? 1 : 0.4 }), where: p => (p.id === me ? body : smoother.at(p, time)) }, body, dt, time);
   if (local.nudge && time > local.nudgeUntil) local.nudge = null;
   if (!spells().includes(local.spell)) local.spell = 'light';
-  ui.hud.update({ view: state, me: mine, time, lang: settings.lang, spell: local.spell, nudge: local.nudge, tags: tags(body), project: world.project });
+  ui.hud.update({ view: state, me: mine, time, lang: settings.lang, spell: local.spell, nudge: local.nudge, tags: tags(body), project: world.project,
+    bubble: state.objects?.bubble && world.actors.puff ? { sign: state.objects.bubble, x: world.actors.puff.x, z: world.actors.puff.z } : null });
+  ui.book(state.ch === 3 && !!state.objects?.open);
   ambience(body);
   world.view.watch(dt);
 }

@@ -38,3 +38,15 @@ export function portrait(speaker) {
   if (!CROPS[speaker]) return svg('0 0 100 100', '<circle cx="50" cy="50" r="48" fill="#123f47"/><path d="M50 34C42 27 30 25 20 27V70C30 68 42 70 50 77C58 70 70 68 80 70V27C70 25 58 27 50 34Z" fill="#eef0e4"/><path d="M50 34V77" stroke="#123f47" stroke-width="3"/>', 'portrait');
   return `<svg class="portrait face" viewBox="${CROPS[speaker]}" aria-hidden="true" focusable="false"><image href="assets/cast.jpg" width="1920" height="1080"/></svg>`;
 }
+
+// the four signs, each with its own colour and shape
+const SIGN_SHAPE = {
+  circle: '<circle cx="128" cy="128" r="62"/>',
+  star: '<path d="M128 50L149 105L208 108L162 145L178 202L128 170L78 202L94 145L48 108L107 105Z"/>',
+  moon: '<path d="M172 79A72 72 0 1 0 172 177Q100 128 172 79Z"/>',
+  heart: '<path d="M128 202C30 130 48 62 92 62C114 62 126 78 128 92C130 78 142 62 164 62C208 62 226 130 128 202Z"/>',
+};
+export const sign = (name, color) => svg('0 0 256 256', `<circle cx="128" cy="128" r="124" fill="#eef0e4"/><circle cx="128" cy="128" r="108" fill="${color}"/><g fill="#fff4d8" transform="translate(128 128) scale(.86) translate(-128 -128)">${SIGN_SHAPE[name]}</g>`, 'sign');
+
+// a phone being turned on its side
+export const rotate = svg('0 0 200 200', '<g fill="none" stroke="#eef0e4" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><g class="phone"><rect x="70" y="45" width="60" height="110" rx="10"/><path d="M92 140h16"/></g><path d="M40 70A70 70 0 0 1 80 32M80 32l-20 0M80 32l-6 18M160 130a70 70 0 0 1-40 38M120 168l20 0M120 168l6-18"/></g>', 'rotate');
