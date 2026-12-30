@@ -13,7 +13,6 @@ RUN npm run build
 FROM mcr.microsoft.com/playwright:v1.63.0-noble AS test
 WORKDIR /app/game
 COPY --from=build /app /app
-COPY docker-compose.yml .env.example /app/
 ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=$GIT_COMMIT
 CMD ["npm", "test"]
