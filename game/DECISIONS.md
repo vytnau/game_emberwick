@@ -1,0 +1,18 @@
+# Decisions
+
+Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works best for a five-year-old who can't read.
+
+## Rules
+- **Walkable radius** means where a character's centre may be. Furniture blocks are grown by the character's radius.
+- **Library shore step:** one extra walkable circle joins the floor to the first ice stone (at -2.06, 4.29). Without it the two only overlap by 5 cm and a child would bump into water.
+- **A line can be skipped after 0.8 s**, so button mashing doesn't swallow a line before it is heard.
+- **A chapter's last lines always finish** before the map appears, even if someone already stands at the exit.
+- **The hatch and exits count after 3 s** (5 s at the staircase door), for the same reason.
+- **No keeper, chapter 1:** the lanterns light themselves (Puff is still hiding in the story).
+- **No keeper, chapter 4:** both wheels are held for the helper; Puff and a second fogling stand in.
+- **No keeper, chapter 2:** Puff moves the right piece 2 s after she presses the button, or after 10 s if she never does.
+- **No helper:** keepers do the helper's part by clicking the thing (moth, bell, peach fogling, light holder). Their character walks there first, except for bells.
+- **Chapter 5, lights:** the counter shows 4 lights until Ivo gives the fifth; the basket holds all five.
+- **Secrets and the 40 s glow:** after 40 s without progress the glow shows the next thing to everyone, even a hidden moth. Section 3 ("always show what to do next") wins over secrecy.
+- **A disconnected player's character** stays asleep. Someone else may pick it; it then wakes for them.
+- **A late joiner** appears beside the helper, so nobody is left behind a gap or across the water.
