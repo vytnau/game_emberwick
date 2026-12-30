@@ -16,3 +16,9 @@ Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works 
 - **Secrets and the 40 s glow:** after 40 s without progress the glow shows the next thing to everyone, even a hidden moth. Section 3 ("always show what to do next") wins over secrecy.
 - **A disconnected player's character** stays asleep. Someone else may pick it; it then wakes for them.
 - **A late joiner** appears beside the helper, so nobody is left behind a gap or across the water.
+
+## Network
+- **A token is remembered only while the server runs.** After a restart the browser picks its character again by itself.
+- **The same token in a second tab** takes over; the first tab is closed with code 4000.
+- **A message over 4 KB** closes that one connection; 1–4 KB is ignored.
+- **Start from the beginning / Play again** also gets a new random seed.

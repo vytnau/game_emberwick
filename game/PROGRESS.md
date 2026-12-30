@@ -4,7 +4,7 @@
 |---|---|
 | M0 project, build, server | done |
 | M1 game rules | done: robot players finish with all five setups, 50 seeds each |
-| M2 network and saving | todo |
+| M2 network and saving | done |
 | M3 dormitory | todo |
 | M4 interface | todo |
 | M5 chapter 1 | todo |
