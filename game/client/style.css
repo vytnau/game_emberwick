@@ -1,1 +1,4 @@
-body{margin:0;background:#0b2a31;color:#eef0e4;font-family:"Alegreya Sans",sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b2a31;color:#eef0e4;font-family:"Alegreya Sans",sans-serif}
+#view,#ui{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%}
+#ui{pointer-events:none}

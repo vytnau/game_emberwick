@@ -22,3 +22,10 @@ Choices made where `GAME_SPEC.md` was silent or open. Each one picks what works 
 - **The same token in a second tab** takes over; the first tab is closed with code 4000.
 - **A message over 4 KB** closes that one connection; 1–4 KB is ignored.
 - **Start from the beginning / Play again** also gets a new random seed.
+
+## 3D
+
+- Figures are skinned meshes with rigid joints, built from the reference shapes: about four draw calls a person.
+- Static parts of a room are merged per material after the room is built; glows and fog are drawn by one batched sprite layer.
+- While only Puff's ears show (chapter 1), Puff is drawn behind the red trunk, although the rules keep the hiding spot beside it.
+- Players appear facing the camera. A player who joins late appears left or right of the helper.

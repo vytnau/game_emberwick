@@ -37,8 +37,8 @@ function spawn(s, p, index) {
   // a late player appears beside the others, so nobody is left behind
   const friend = present(s).find(o => o !== p && o.char === 'helper') || present(s).find(o => o !== p && o.spawned);
   let spot = SPAWN[s.chapter][index % SPAWN[s.chapter].length];
-  if (friend && s.stepT > 6) spot = [friend.x + 0.8, friend.z + 0.3];
-  Object.assign(p, nearestStandable(spot[0], spot[1], stand), { vx: 0, vz: 0, dir: null, path: [], pending: null, holding: null, carry: false, anim: null, spawned: true, facing: Math.PI });
+  if (friend && s.stepT > 6) spot = [friend.x + (index % 2 ? 0.8 : -0.8), friend.z + (index > 2 ? 0.8 : 0.3)];
+  Object.assign(p, nearestStandable(spot[0], spot[1], stand), { vx: 0, vz: 0, dir: null, path: [], pending: null, holding: null, carry: false, anim: null, spawned: true, facing: 0 });
 }
 
 function enterStep(s, i) {
@@ -47,7 +47,7 @@ function enterStep(s, i) {
 }
 
 export function startChapter(s, n) {
-  s.chapter = n; s.screen = 'play';
+  s.chapter = n; s.screen = 'play'; s.stepT = 0;
   s.lines = { cur: null, queue: [], n: s.lines.n };
   s.puff = { x: 0, z: 0, facing: 0, vis: n === 1 ? 'hidden' : 'out', hop: 0, wave: 0 };
   s.lights = Math.max(s.lights, n - 1);
