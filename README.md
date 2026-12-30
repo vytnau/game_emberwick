@@ -1,61 +1,72 @@
-# Emberwick: start here
+# Emberwick
 
-This folder has everything Claude Code needs to build the game without your help.
+Emberwick is a cooperative 3D adventure game with small puzzles, played in the web browser over a home network. It is made for a family: one child aged 5 and one to three parents, each on their own computer or tablet.
 
-## Before you start
+> The magic Lamp in a lighthouse school is falling asleep, and a little girl who can see the shy fog creatures leads her parents up the tower to wake it.
 
-You need Node.js 20 or newer, git, and Claude Code on the computer that will do the work. The computer needs internet access while the game is being built, because Claude Code downloads the packages it uses. The finished game itself works without internet.
+**Status:** the game is not built yet. This repository holds its full specification, screen designs, texts, fonts and reference 3D code.
 
-For a run without supervision, the safest place is a separate virtual machine or container with only this folder in it, and a normal user account (not root).
+![Design of the first chapter, the dormitory](designs/en/03-dormitory.jpg)
 
-## Start the build
+## The idea
 
-Open a terminal in this folder and run:
+The child sees things that the parents can't. The parents can do things that the child can't. They have to talk to each other.
 
-```bash
-claude -p "Read CLAUDE.md and GAME_SPEC.md in full. Then build the complete game, milestones M0 to M8, without asking me anything. Stop only when GAME_SPEC.md section 14 says that the game is finished." \
-  --permission-mode auto --permission-prompts none | tee build.log
-```
+| | Little helper | Lighthouse keeper |
+|---|---|---|
+| Played by | The child, one per game | Parents, one to three per game |
+| Character | A small girl in a yellow coat and red boots, named Ula by default | Juno, Milo, Ada or Theo |
+| Special ability | Sees and hears the fog creatures and their hints | Casts spells: Light, Move and Freeze |
+| Controls | Walk and one big button | Walk, and the mouse for spells |
+| Needs to read? | Never | Yes |
 
-- `-p` runs Claude Code without a conversation.
-- `--permission-mode auto` lets a safety check review the actions instead of you.
-- `--permission-prompts none` refuses anything that would still need your answer, so the work never waits for you. It needs Claude Code 2.1.259 or newer (`claude --version`).
+Players can join, leave or reconnect at any moment, and the game can be finished with any number of them.
 
-Official guides: https://code.claude.com/docs/en/headless and https://code.claude.com/docs/en/permission-modes
+## The story
 
-## If it stops early
+Emberwick is a school of magic inside a tall striped lighthouse. Its Lamp shines over the fog so that the **foglings**, shy round creatures made of fog, can find their way home. Most adults can't see them.
 
-This is a big job, and it can stop before the end, for example at a usage limit. Nothing is lost, because the progress is written down after each part. Continue with:
+On the family's first night, someone leaves a wet green mitten on a pillow. The child follows glowing footprints and meets **Puff**, a fogling who says that the Lamp is falling asleep and needs five little lights. While collecting them, the family learns about **Nell**, a girl who got lost in the fog, and meets her worried big brother **Ivo**. The story ends with the two back together, the Lamp awake, and cake.
 
-```bash
-claude -p "Read CLAUDE.md and game/PROGRESS.md. Continue from the next unfinished milestone until the game is finished. Don't ask me anything." \
-  --continue --permission-mode auto --permission-prompts none | tee -a build.log
-```
+## Chapters
 
-## When it's finished
+The game has five chapters of 10 to 15 minutes each, saved after every one, followed by a party with free play.
 
-1. Read `game/REPORT.md`. It says what works and what doesn't.
-2. Look at `game/DECISIONS.md` and `game/BLOCKERS.md` for choices it made and problems it met.
-3. Follow `game/README.md` to start the game on your server.
-4. Play the first chapter with your wife before you show it to your daughter.
+| Chapter | Place | What the family does |
+|---|---|---|
+| 1. The green mitten | Dormitory | Follow glowing footprints, light dark lanterns and meet Puff |
+| 2 | Staircase | Mend the gaps in the floor: the child tells the parents which piece fits |
+| 3 | Library | The sea has come in: the child finds paper moths, the parents freeze the water into a path |
+| 4 | Music room | The parents hold the wheels while the child repeats a song on the bells |
+| 5 | Lamp room | Reunite Nell and Ivo and wake the Lamp together |
 
-## Easy things to change before you start
+## Gentle by design
 
-| What | Where |
+- Nobody can lose. There are no enemies, timers, points or "game over".
+- Nobody can fall or get stuck.
+- A wrong answer is funny, never bad.
+- The child never needs to read.
+- Puff shows what to do next when the players are stuck.
+- Nothing is scary, flashing or suddenly loud.
+
+## Languages
+
+Lithuanian and English. Each player chooses their own.
+
+## Planned technology
+
+- Node.js server that runs the game rules, with WebSockets between the players
+- Three.js client in plain JavaScript, without a framework
+- Sounds and music made in the browser, with no audio files required
+
+One server on the home network runs one family game. Players install nothing, there are no accounts, and the game is not meant to be opened to the internet.
+
+## What is in this repository
+
+| Path | Contents |
 |---|---|
-| The little helper's default name (now Ula) | `game-content/strings.*.json`, `name.helper` |
-| The name of the fogling (now Puff, Pūkis) | Both string files, in every line that has it, and the line table in `GAME_SPEC.md` |
-| Her coat, hair, and eye color | `reference/src/family.js`, the function `ula` |
-| The port (now 8080) | `GAME_SPEC.md`, section 13 |
-
-Don't rename the ids on the left side of the string files.
-
-## What's inside
-
-- `CLAUDE.md`: rules for Claude Code. It reads this file by itself
-- `GAME_SPEC.md`: the whole game: story, puzzles, rooms, controls, network, tests
-- `designs/en` and `designs/lt`: ten screens in each language
-- `designs/html`: the same screens with exact sizes
-- `designs/art`: the scenes without buttons and text
-- `game-content`: all texts in Lithuanian and English, and the fonts
-- `reference`: the 3D code that made the pictures
+| `GAME_SPEC.md` | The whole game: story, puzzles, rooms, controls, network and tests |
+| `designs/` | Ten screens in English and Lithuanian, their HTML versions and the scene art |
+| `game-content/` | All game texts in both languages, and the fonts |
+| `reference/` | The 3D code that made the design pictures |
+| `docs/` | Project documentation |
