@@ -12,6 +12,9 @@ const arm = (name, side) => {
 const spin = (x = 0, y = 0, z = 0) => q.setFromEuler(e.set(x, y, z));
 const smooth = (bone, x, y, z, k) => bone.quaternion.slerp(spin(x, y, z), k);
 
+// the party tune plays 112 beats a minute; dances move in that time
+const BEAT = (Math.PI * 112) / 60;
+
 // state: { walking, stride (0..1), phase, anim, animT, holding, carry, t, reach }
 export function pose(figure, state, dt) {
   const b = figure.bones, k = 1 - Math.exp(-dt * 12), { walking, phase, anim, animT, t } = state;
@@ -21,9 +24,9 @@ export function pose(figure, state, dt) {
   if (anim === 'cast') { right = 'fwd'; lean = 0.08; }
   if (anim === 'blow') { lean = 0.21; left = right = 'back'; }
   if (anim === 'press') { right = 'fwd'; lean = 0.15; }
-  if (anim === 'dance0') { left = right = 'cheer'; lift = Math.abs(Math.sin(t * 7)) * 0.12; face = 'happy'; }
-  if (anim === 'dance1') { left = right = 'up'; turn = animT * 5.2; face = 'happy'; }
-  if (anim === 'dance2') { left = right = 'cheer'; lean = Math.sin(t * 6) * 0.12; face = 'happy'; }
+  if (anim === 'dance0') { left = right = 'cheer'; lift = Math.abs(Math.sin(t * BEAT)) * 0.12; face = 'happy'; }
+  if (anim === 'dance1') { left = right = 'up'; turn = animT * BEAT; face = 'happy'; }
+  if (anim === 'dance2') { left = right = 'cheer'; lean = Math.sin((t * BEAT) / 2) * 0.12; face = 'happy'; }
   if (anim === 'cheer') { left = right = 'cheer'; face = 'happy'; }
   if (anim === 'hug') { left = right = 'hug'; face = 'closed'; lean = 0.12; }
   if (anim === 'sit') { left = right = 'knees'; }

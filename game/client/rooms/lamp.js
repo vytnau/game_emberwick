@@ -95,7 +95,7 @@ export function buildLamp() {
   const far = dynamic(grp(...Array.from({ length: 22 }, () => { const a = rnd(-2, 2), R = rnd(9, 13); return at(glow('#ffe8b0', rnd(0.6, 1.3), 0.7), Math.sin(a) * R, rnd(-1.5, 2.5), -Math.cos(a) * R); })));
   s.add(far);
 
-  let ivo = null, nell = null, foglings = null, awake = 0, partyT = 0, swing = 0, low = false;
+  let ivo = null, nell = null, foglings = null, homeward = null, awake = 0, partyT = 0, swing = 0, low = false;
   const setLow = lowLights(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -151,6 +151,13 @@ export function buildLamp() {
         confetti.setMatrixAt(i, dummy.matrix);
       });
       confetti.instanceMatrix.needsUpdate = true;
+      // the lost foglings outside float home through the fog
+      const floating = step === 'c5.s5' && stepT > 3;
+      if (floating) homeward ||= ['mint', 'peach', 'sky', 'butter'].map((color, i) => friend(s, color, 0.7, i + 7, low));
+      homeward?.forEach((f, i) => {
+        const k = Math.max(0, stepT - 3), a = (i - 1.5) * 0.75;
+        f.update(floating ? { x: Math.sin(a) * (8.6 + k * 0.5), z: -Math.cos(a) * (8.6 + k * 0.5), y: 3.4 - k * 0.55 + Math.sin(t * 2 + i) * 0.2, facing: a + Math.PI } : null, { t, dt });
+      });
       foglings ||= C5.foglings.map(([color, x, z], i) => Object.assign(friend(s, color, 0.75, i, low), { home: { x, z } }));
       foglings.forEach((f, i) => {
         if (!party) { f.group.visible = false; return; }

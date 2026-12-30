@@ -11,8 +11,11 @@ export function buildLibrary() {
   const brass = M(C.brass, { metal: 0.8, rough: 0.3 });
   s.add(drum(r, -1.2, 5), blockWall({ r, y0: -1.1, top: wallTop(7, 1.3), a0: -118 * D, a1: 118 * D }));
   s.add(ringFloor({ r0: 4.7, r1: r + 0.05, y: 0, a0: -180 * D, a1: 180 * D, color: '#74583f', th: 0.3 }), ringFloor({ r0: 4.5, r1: 4.74, y: 0.06, a0: -180 * D, a1: 180 * D, color: C.woodD, th: 1.1 }), plankFloor({ r: 6.9, y: -1.15, color: '#3c4c48', ang: 0.5 }));
+  let secret = null; // the shelf at the back slides aside at the end of the chapter
   for (let a = -92; a <= 92; a += 18.4) {
-    s.add(place(shelf(2.05, 2.55, 5, 0.42, C.woodD, 0.95), r - 0.24, a * D, 0));
+    const lower = place(shelf(2.05, 2.55, 5, 0.42, C.woodD, 0.95), r - 0.24, a * D, 0);
+    if (Math.abs(a) < 1) secret = dynamic(lower);
+    s.add(lower);
     if (Math.abs(a) < 80) s.add(place(shelf(2.05, 2.1, 4, 0.42, '#6b452c', 0.9), r - 0.24, a * D, 3));
   }
   s.add(ringFloor({ r0: 6, r1: r + 0.05, y: 2.92, a0: -86 * D, a1: 86 * D, color: '#8a6644', th: 0.12 }));
@@ -81,7 +84,7 @@ export function buildLibrary() {
     moths.set('moth' + i, { g, body, shine, wings: body.children });
   }
   // the secret way behind the shelves
-  const way = dynamic(at(grp(at(mesh(new THREE.PlaneGeometry(1.7, 2.6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd58a').multiplyScalar(1.4) })), 0, 1.3, 0), at(glow('#ffd98a', 4, 0.6), 0, 1.3, 0.4)), 0, 0, -6.45));
+  const way = dynamic(at(grp(at(mesh(new THREE.PlaneGeometry(1.7, 2.6), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffd58a').multiplyScalar(1.4) })), 0, 1.3, 0), at(glow('#ffd98a', 4, 0.6), 0, 1.3, 0.4)), 0, 0, -6.86));
   s.add(way);
   let friends = null, low = false;
   const setLow = lowLights(s);
@@ -121,6 +124,8 @@ export function buildLibrary() {
         m.wings.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * flap; });
       }
       way.visible = objects.shelf;
+      secret.position.x += ((objects.shelf ? 1.7 : 0) - secret.position.x) * Math.min(1, dt * 2);
+      secret.position.z = -(r - 0.24) + (secret.position.x > 0.05 ? 0.3 : 0); // passes in front of its neighbour
     },
   };
 }

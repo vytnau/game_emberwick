@@ -231,7 +231,8 @@ function frame(now) {
 // music, the humming behind the door and the rustle of the nearest paper moth
 function ambience(body) {
   const o = state.objects || {};
-  audio.setMusic(state.ch, !!o.party);
+  // the Lamp wakes into one second of quiet
+  audio.setMusic(state.step === 'c5.s5' && state.stepT < 1 ? 0 : state.ch, !!o.party);
   audio.humming(state.ch === 4 && o.nell === 'hidden');
   const near = (o.moths || []).map(m => ({ m, d: distance(m, body) })).sort((a, b) => a.d - b.d)[0];
   if (!near || local.paused) return audio.moth(0, 0);
