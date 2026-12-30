@@ -4,7 +4,7 @@ Emberwick is a cooperative 3D adventure game with small puzzles, played in the w
 
 > The magic Lamp in a lighthouse school is falling asleep, and a little girl who can see the shy fog creatures leads her parents up the tower to wake it.
 
-**Status:** the game is not built yet. This repository holds its full specification, screen designs, texts, fonts and reference 3D code.
+**Status:** the game is built and in `game/`. How to start it is in [`game/README.md`](game/README.md), and what has not been checked yet is in [`game/REPORT.md`](game/REPORT.md).
 
 ![Design of the first chapter, the dormitory](designs/en/03-dormitory.jpg)
 
@@ -53,7 +53,7 @@ The game has five chapters of 10 to 15 minutes each, saved after every one, foll
 
 Lithuanian and English. Each player chooses their own.
 
-## Planned technology
+## Technology
 
 - Node.js server that runs the game rules, with WebSockets between the players
 - Three.js client in plain JavaScript, without a framework
@@ -65,6 +65,7 @@ One server on the home network runs one family game. Players install nothing, th
 
 | Path | Contents |
 |---|---|
+| `game/` | The game itself |
 | `GAME_SPEC.md` | The whole game: story, puzzles, rooms, controls, network and tests |
 | `designs/` | Ten screens in English and Lithuanian, their HTML versions and the scene art |
 | `game-content/` | All game texts in both languages, and the fonts |
