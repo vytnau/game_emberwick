@@ -34,6 +34,13 @@ flowchart LR
 
 The server is authoritative. The browser predicts only its own walking and smooths everyone else's. Secrets (moths, the note to ring, the sign Puff shows) are sent only to the little helper, or to everyone when there is none.
 
+## Keeping the browser light
+
+- `client/world/budget.js` limits pixels (2560×1440, or 1600×900 on low), edge smoothing and frame rate (60).
+- Shadows of a room's own lamps are drawn once; moving shadows every other picture.
+- Leaving a room frees its shapes, textures and shadow maps (`client/world/merge.js`). Shared ones are sent to the graphics card again when next drawn.
+- Values that rarely change (HUD labels, sound volumes) are written only when they do.
+
 ## Deployment
 
 Docker Compose on the owner's local server. Images are built there and not pushed to any registry. Saves live in the `emberwick-data` volume.

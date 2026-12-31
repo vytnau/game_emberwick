@@ -1,5 +1,5 @@
 // What lies over the room while playing: chapter name, little lights, name labels, speech bar, button and spells.
-import { h, set, toggle } from './dom.js';
+import { h, set, toggle, attr, pin } from './dom.js';
 import { icon, flame, mitten, spell, portrait, sign } from './icons.js';
 import { SIGN } from '../rooms/common.js';
 import { t } from '../i18n.js';
@@ -63,9 +63,9 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
       });
       lit = view.lights.n;
     }
-    lights.setAttribute('aria-label', `${view.lights.n}/5`);
+    attr(lights, 'aria-label', `${view.lights.n}/5`);
     toggle(glove, 'off', !view.lights.mitten);
-    gear.setAttribute('aria-label', t('ui.settings'));
+    attr(gear, 'aria-label', t('ui.settings'));
 
     // the line for this player
     const line = view.actors.line;
@@ -74,7 +74,7 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
     const talking = shown && (key ? true : time - shownAt < LINE_SHOWN);
     toggle(bar, 'off', !talking);
     if (talking) set(words, t(shown));
-    replay.setAttribute('aria-label', t('ui.voice'));
+    attr(replay, 'aria-label', t('ui.voice'));
     // a line for the little helper: the grown-up is asked to read it aloud
     const readAloud = talking && !helper && hasHelper && LINES[shown].shownTo === 'helper';
     toggle(aloud, 'off', !readAloud);
@@ -84,7 +84,7 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
     wheel.hidden = helper;
     if (helper) {
       if (iconNow !== view.actors.icon) { iconNow = view.actors.icon; button.innerHTML = icon(iconNow) ?? icon('hand'); }
-      button.setAttribute('aria-label', t('hint.button'));
+      attr(button, 'aria-label', t('hint.button'));
     } else {
       const k = `${view.actors.spells}|${m.spell}|${lang}`;
       if (k !== spellKey) {
@@ -115,9 +115,9 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
     toggle(bubble, 'off', !m.bubble);
     if (m.bubble) {
       if (bubbleSign !== m.bubble.sign) { bubbleSign = m.bubble.sign; bubble.innerHTML = sign(bubbleSign, SIGN[bubbleSign]); }
-      bubble.setAttribute('aria-label', t('sign.' + bubbleSign));
+      attr(bubble, 'aria-label', t('sign.' + bubbleSign));
       const p = m.project(m.bubble.x, 1.7, m.bubble.z);
-      if (p) bubble.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`;
+      if (p) pin(bubble, p);
     }
   }
 
@@ -131,9 +131,9 @@ export function createHud({ onAct, onSpell, onPause, onReplay, onLine, onSkip, o
       const s = still.get(item.id);
       if (Math.hypot(item.x - s.x, item.z - s.z) > 0.05) { s.x = item.x; s.z = item.z; s.at = time; }
       set(tag, item.name);
-      tag.style.borderColor = item.color;
+      if (tag.tint !== item.color) tag.style.borderColor = tag.tint = item.color;
       const p = project(item.x, item.y, item.z);
-      if (p) tag.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px) translate(-50%, -100%)`;
+      if (p) pin(tag, p);
       toggle(tag, 'off', !p || time - s.at > LABEL_IDLE);
     }
     for (const [id, tag] of tags) if (!seen.has(id)) { tag.remove(); tags.delete(id); still.delete(id); }

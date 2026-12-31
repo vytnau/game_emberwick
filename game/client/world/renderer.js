@@ -1,5 +1,6 @@
 // The picture: ambient shadows, bloom, soft vignette, and the automatic quality steps.
 import { THREE } from './lib.js';
+import { pixelRatio, edgeSamples } from './budget.js';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
@@ -22,22 +23,31 @@ export function createRenderer(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.autoUpdate = false; // drawn when render() asks, not once for every pass
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   container.appendChild(renderer.domElement);
   const stats = { calls: 0, triangles: 0 };
   let room = null, camera = null, composer = null, level = 0, auto = true, width = 1, height = 1, slow = 0;
+  let ratio = 1, samples = 0, frame = 0;
+
+  const measure = () => {
+    ratio = pixelRatio(width, height, window.devicePixelRatio, level);
+    renderer.setPixelRatio(ratio);
+    renderer.setSize(width, height);
+  };
 
   function build() {
     composer?.dispose();
     composer?.passes.forEach(p => p.dispose?.());
     composer = null;
     if (!room) return;
-    const ratio = level >= 3 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    renderer.setPixelRatio(ratio);
-    renderer.setSize(width, height);
-    const low = level >= 5;
-    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: low ? 0 : 4 });
+    measure();
+    samples = edgeSamples(ratio, level);
+    // the composer keeps two pictures; only the one the room is drawn into needs depth and smooth edges
+    const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
     composer = new EffectComposer(renderer, target);
+    composer.renderTarget2.samples = samples;
+    composer.renderTarget2.depthBuffer = true;
     composer.setPixelRatio(ratio);
     composer.setSize(width, height);
     const main = new RenderPass(room.scene, camera);
@@ -51,6 +61,9 @@ export function createRenderer(container) {
       const hide = ao._overrideVisibility.bind(ao), show = ao._restoreVisibility.bind(ao), hidden = [];
       ao._overrideVisibility = () => { hide(); room.scene.traverse(o => { if (o.userData.fx && o.visible) { o.visible = false; hidden.push(o); } }); };
       ao._restoreVisibility = () => { show(); hidden.splice(0).forEach(o => { o.visible = true; }); };
+      // shade is soft, so it is worked out at half size
+      const size = ao.setSize.bind(ao);
+      ao.setSize = (w, h) => size(Math.ceil(w / 2), Math.ceil(h / 2));
       composer.addPass(ao);
     }
     if (level < 4) composer.addPass(new UnrealBloomPass(new THREE.Vector2(width, height), room.bloom ?? 0.32, 0.55, 1.0));
@@ -89,15 +102,20 @@ export function createRenderer(container) {
     },
     resize(w, h) {
       width = Math.max(1, w); height = Math.max(1, h);
-      renderer.setSize(width, height);
       fit();
-      build();
+      if (!composer) return measure();
+      // phones resize often (the address bar), so the pictures are resized, not made again
+      measure();
+      if (edgeSamples(ratio, level) !== samples) return build();
+      composer.setPixelRatio(ratio);
+      composer.setSize(width, height);
     },
     // 'auto', 'high' or 'low'
     setQuality(choice) {
       auto = choice === 'auto';
       level = choice === 'low' ? STEPS.length - 1 : 0;
       room?.setLow?.(level >= 5);
+      renderer.shadowMap.needsUpdate = true;
       build();
     },
     // in automatic mode: below 40 frames a second for 4 s goes one step down, and never up in the same chapter
@@ -108,10 +126,20 @@ export function createRenderer(container) {
       slow = 0;
       level++;
       room?.setLow?.(level >= 5);
+      renderer.shadowMap.needsUpdate = true;
       build();
       return true;
     },
-    newChapter() { if (auto) { level = 0; slow = 0; } },
-    render(dt) { composer?.render(dt); },
+    // a new chapter tries one step better, not the best again: a slow machine would stutter every time
+    newChapter() { if (auto) { level = Math.max(0, level - 1); slow = 0; } },
+    render(dt) {
+      if (!composer) return;
+      // moving shadows are redrawn every other picture
+      if (frame++ % 2 === 0) renderer.shadowMap.needsUpdate = true;
+      // the room is always drawn into the smooth picture, however many passes swapped the two
+      composer.readBuffer = composer.renderTarget2;
+      composer.writeBuffer = composer.renderTarget1;
+      composer.render(dt);
+    },
   };
 }

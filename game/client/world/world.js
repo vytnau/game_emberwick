@@ -36,8 +36,10 @@ export function createWorld(container) {
     sprites = spriteLayer(room.scene);
     follow.set(...room.look);
     view.setRoom(room);
+    // frame() updates positions once; without this every render pass would do it again
+    room.scene.matrixWorldAutoUpdate = false;
+    room.scene.updateMatrixWorld();
     // room shadows are drawn once before anyone walks in
-    room.scene.traverse(o => { if (o.isPointLight && o.castShadow) { o.shadow.autoUpdate = false; o.shadow.needsUpdate = true; } });
     view.render(0);
     room.scene.add(actors.group, effects.group, help);
   }
@@ -50,6 +52,14 @@ export function createWorld(container) {
     get room() { return room; },
     get size() { return size; },
     resize(w, h) { size = [w, h]; view.resize(w, h); },
+    setQuality(choice) {
+      view.setQuality(choice);
+      if (!room) return;
+      // the room's shadows are drawn again, so the people in it step out for that one picture
+      actors.group.visible = false;
+      view.render(0);
+      actors.group.visible = true;
+    },
     // state: what the room should look like; me: {x, z} of the own player for the camera
     frame(state, me, dt, t) {
       if (!room) return;

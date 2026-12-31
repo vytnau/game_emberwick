@@ -20,6 +20,22 @@ export const dynamic = o => { o.userData.dynamic = true; return o; };
 export const extra = light => { light.userData.extra = true; return light; }; // switched off on low quality
 export const lowLights = scene => low => scene.traverse(o => {
   if (!o.isLight) return;
+  // low quality keeps one shadow, from the main light, and draws it half as fine
+  if (o.isPointLight && (o.castShadow || o.userData.shadow)) {
+    o.userData.shadow = true;
+    o.castShadow = !low;
+    // the room's own shadows are drawn once
+    o.shadow.autoUpdate = false;
+    o.shadow.needsUpdate = true;
+  }
+  if (o.isDirectionalLight && o.castShadow) {
+    const size = low ? 1024 : 2048;
+    if (o.shadow.mapSize.x !== size) {
+      o.shadow.mapSize.set(size, size);
+      o.shadow.map?.dispose();
+      o.shadow.map = null;
+    }
+  }
   if (o.userData.extra) o.visible = !low;
   if (o.isHemisphereLight) { o.userData.base ??= o.intensity; o.intensity = o.userData.base * (low ? 1.6 : 1); }
 });

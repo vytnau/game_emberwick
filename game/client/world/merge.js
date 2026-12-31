@@ -80,10 +80,21 @@ export function mergeStatic(root) {
   return root;
 }
 
-// frees the memory of a room that is left behind; shared materials and figures stay
+// frees what belongs to this one copy of a figure or prop: its joints or its list of instances
+export function release(root) {
+  root.traverse(o => {
+    o.skeleton?.dispose();
+    if (o.isInstancedMesh) o.dispose();
+  });
+}
+
+// Frees the graphics memory of a room that is left behind. Shapes and pictures that other rooms
+// share are freed too: three.js simply sends them to the graphics card again when next drawn.
 export function disposeRoom(scene) {
+  release(scene);
   scene.traverse(o => {
-    if (o.userData.merged) o.geometry.dispose();
-    if (o.isLight && o.shadow?.map) o.shadow.map.dispose();
+    o.geometry?.dispose();
+    o.material?.map?.dispose();
+    if (o.isLight && o.shadow?.map) { o.shadow.map.dispose(); o.shadow.map = null; }
   });
 }

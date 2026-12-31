@@ -32,6 +32,16 @@ export function createAudio() {
     if (key === 'music') music.gain.setTargetAtTime(value, ctx.currentTime, 0.05);
   });
 
+  // Moves a volume or side towards a value, but only when it changes: every call adds work to the
+  // audio engine's timeline, and these are asked for on every picture.
+  const aimed = new WeakMap();
+  function aim(param, value, speed) {
+    const last = aimed.get(param) ?? param.value;
+    if (last === value || (value !== 0 && Math.abs(value - last) < 0.002)) return;
+    aimed.set(param, value);
+    param.setTargetAtTime(value, ctx.currentTime, speed);
+  }
+
   // ---- building blocks ----
   function envelope(at, peak, attack, decay, out = fx) {
     const g = ctx.createGain();
@@ -112,8 +122,8 @@ export function createAudio() {
       s.connect(f); f.connect(flutter); flutter.connect(g); g.connect(p); p.connect(fx); s.start(); lfo.start();
       mothNodes = { g, p };
     }
-    mothNodes.g.gain.setTargetAtTime(PEAK.moth * volume, ctx.currentTime, 0.1);
-    mothNodes.p.pan.setTargetAtTime(Math.max(-1, Math.min(1, pan)), ctx.currentTime, 0.1);
+    aim(mothNodes.g.gain, PEAK.moth * volume, 0.1);
+    aim(mothNodes.p.pan, Math.max(-1, Math.min(1, pan)), 0.1);
   }
   // ---- someone humming behind the door (chapter 4) ----
   function humming(on) {
@@ -126,7 +136,7 @@ export function createAudio() {
       o.connect(f); f.connect(g); g.connect(fx); o.start(); lfo.start();
       humNodes = { g };
     }
-    humNodes.g.gain.setTargetAtTime(on ? PEAK.hum : 0, ctx.currentTime, 0.4);
+    aim(humNodes.g.gain, on ? PEAK.hum : 0, 0.4);
   }
 
   // ---- music: eight bars in C major pentatonic, a new pattern for each chapter from a fixed seed ----
