@@ -73,6 +73,24 @@ test('a player who drops in the middle of a puzzle comes back to the same charac
   assert.equal(JSON.stringify(back.state.objects.pieces), pieces);
 });
 
+test('going to the main menu frees the character and keeps the progress', async () => {
+  const server = await boot();
+  const all = await join4(server);
+  const [helper, juno] = all;
+  helper.send({ t: 'test', jump: 'c2.s3' });
+  await helper.until(() => helper.state.step === 'c2.s3', 'jump');
+  juno.send({ t: 'ui', do: 'menu' });
+  await helper.until(() => helper.state.players.length === 3, 'left');
+  assert.ok(!helper.state.players.some(p => p.char === 'juno'));
+  assert.equal(helper.state.step, 'c2.s3');
+  // a reconnect from the menu does not put the character back
+  const back = await client(server, juno.welcome.token);
+  assert.equal(back.welcome.char, null);
+  back.send({ t: 'pick', char: 'theo', name: '' });
+  await back.until(() => back.state.players?.some(p => p.char === 'theo' && p.connected), 'back');
+  assert.equal(back.state.step, 'c2.s3');
+});
+
 test('after a restart the game continues at the start of the current chapter', async () => {
   const dataDir = dir();
   let server = await boot({ dataDir, speed: 10 });

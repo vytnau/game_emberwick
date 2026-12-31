@@ -106,6 +106,13 @@ function setPaused(on) {
   local.paused = on; local.ask = false;
 }
 
+function toMenu() {
+  send({ t: 'ui', do: 'menu' });
+  setPaused(false);
+  local.stage = 'title'; local.pressedStart = false; local.picked = null;
+  ui.hud.reset();
+}
+
 const input = createInput(viewBox, {
   active: playing,
   onWalk: (sx, sy) => {
@@ -160,7 +167,8 @@ function screens(now) {
   if (!ready) { ui.screen('loading', '', s.loading); ui.playing(false); return; }
 
   if (local.stage === 'title') {
-    ui.screen('title', lang + welcome.hasSave, () => s.title({ saved: welcome.hasSave, onPlay: () => { local.stage = 'choose'; }, onSettings: () => setPaused(true) }));
+    const saved = welcome.hasSave || state.screen !== 'lobby'; // a game under way can be continued too
+    ui.screen('title', lang + saved, () => s.title({ saved, onPlay: () => { local.stage = 'choose'; }, onSettings: () => setPaused(true) }));
   } else if (local.stage === 'choose') {
     const taken = state.players.filter(p => p.connected && p.char && p.id !== me).map(p => p.char);
     if (local.picked && taken.includes(local.picked)) local.picked = null;
@@ -179,8 +187,9 @@ function screens(now) {
   ui.playing(local.stage === 'game' && state.screen === 'play' && !!own());
 
   if (local.paused) {
-    ui.overlay('pause', [lang, local.ask, settings.voice, settings.quality].join('|'), () => s.pause({
-      ask: local.ask, canRestart: welcome.hasSave || local.stage === 'game',
+    ui.overlay('pause', [lang, local.stage, local.ask, settings.voice, settings.quality].join('|'), () => s.pause({
+      ask: local.ask, canRestart: welcome.hasSave || state.screen !== 'lobby',
+      onMenu: local.stage === 'game' && toMenu,
       onResume: () => setPaused(false),
       onAsk: ask => { local.ask = ask; },
       onNewGame: () => { send({ t: 'ui', do: 'newGame' }); setPaused(false); welcome.hasSave = false; },

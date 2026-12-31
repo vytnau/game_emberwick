@@ -5,6 +5,7 @@
 | Join the family game | Open the address, choose the little helper or a keeper, play together | `server/`, `client/ui/screens.js` | `test/unit/server.test.js`, `test/e2e/ui.test.js` | 0.2.0 |
 | Five chapters and a party | Play the whole story with puzzles nobody can lose | `shared/sim/`, `client/rooms/` | `test/unit/playthrough.test.js`, `test/e2e/playthrough.test.js` | 0.2.0 |
 | Saving | Continue where the family stopped, or start again | `server/save.js` | `test/unit/server.test.js` | 0.2.0 |
+| Back to the main menu | Leave the room from the pause screen without losing progress, and come back as any free character | `client/main.js`, `shared/sim/game.js` | `test/unit/server.test.js`, `test/e2e/ui.test.js` | 0.3.0 |
 | Two languages | Lithuanian and English, chosen per device | `content/`, `client/i18n.js` | `test/unit/client.test.js`, `test/e2e/ui.test.js` | 0.2.0 |
 | Spoken lines | Hear own recordings or the browser's voice, or read the text | `client/voice.js`, `server/voice.js` | `test/e2e/chapter1.test.js` | 0.2.0 |
 | Sound and music | Generated in the browser, never sudden or loud | `client/audio/` | `test/unit/client.test.js`, `test/e2e/chapter1.test.js` | 0.2.0 |

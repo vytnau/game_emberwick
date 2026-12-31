@@ -10,7 +10,7 @@ export const cleanName = name => (typeof name === 'string' ? Array.from(name.rep
 const num = (v, max) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max;
 const CHARS = ['helper', 'juno', 'milo', 'ada', 'theo'];
 const SPELLS = ['light', 'move', 'freeze'];
-const UI = ['go', 'skip', 'again', 'newGame'];
+const UI = ['go', 'skip', 'again', 'newGame', 'menu'];
 
 // Returns a clean copy of a valid client message, or null.
 export function parseClientMessage(text) {

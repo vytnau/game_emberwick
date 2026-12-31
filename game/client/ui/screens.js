@@ -58,7 +58,7 @@ export function map({ finished, tower, onGo }) {
     h('button', { type: 'button', class: 'go gold', 'data-first': true, onclick: onGo }, t('ui.go')));
 }
 
-export function pause({ ask, canRestart, onResume, onAsk, onNewGame }) {
+export function pause({ ask, canRestart, onResume, onAsk, onNewGame, onMenu }) {
   const slider = (key, label) => h('label', { class: 'set' }, h('span', {}, t(label)), h('input', { type: 'range', min: '0', max: '1', step: '0.05', value: String(settings[key]), oninput: e => change(key, +e.target.value) }));
   const choice = (key, value, label) => h('button', { type: 'button', class: 'pick', 'aria-pressed': String(settings[key] === value), onclick: () => change(key, value) }, label);
   const body = ask
@@ -68,6 +68,7 @@ export function pause({ ask, canRestart, onResume, onAsk, onNewGame }) {
       slider('sound', 'ui.sound'), slider('music', 'ui.music'),
       h('div', { class: 'set' }, h('span', {}, t('ui.voice')), h('div', { class: 'row' }, choice('voice', true, t('ui.yes')), choice('voice', false, t('ui.no')))),
       h('div', { class: 'set' }, h('span', {}, t('ui.graphics')), h('div', { class: 'row' }, ...['auto', 'high', 'low'].map(q => choice('quality', q, t('ui.graphics.' + q))))),
+      onMenu && h('button', { type: 'button', class: 'plate wide menu-back', onclick: onMenu }, t('ui.menu')),
       canRestart && h('button', { type: 'button', class: 'plate wide', onclick: () => onAsk(true) }, t('ui.newgame'))];
   return h('section', { class: 'screen pause', role: 'dialog', 'aria-modal': 'true', 'aria-label': t('ui.pause') }, h('div', { class: 'panel' }, h('h1', {}, t('ui.pause')), ...body));
 }
