@@ -1,0 +1,16 @@
+{
+  "name": "emberwick",
+  "private": true,
+  "type": "module",
+  "description": "A cooperative adventure in a lighthouse school, for a family on one home network.",
+  "engines": { "node": ">=20.10" },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server/index.js",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.js"
+  },
+  "dependencies": { "three": "0.180.0", "ws": "8.23.4" },
+  "devDependencies": { "esbuild": "0.28.2", "playwright": "1.63.0" }
+}

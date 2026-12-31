@@ -1,0 +1,27 @@
+services:
+  emberwick:
+    build:
+      context: .
+      dockerfile: game/Dockerfile
+      target: run
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - emberwick-data:/app/game/data
+      - ./game/voice:/app/game/voice:ro
+    restart: unless-stopped
+
+  test:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: game/Dockerfile
+      target: test
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+    ipc: host
+
+volumes:
+  emberwick-data:

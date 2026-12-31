@@ -1,0 +1,23 @@
+# Starts Emberwick when the server starts. See README.md.
+[Unit]
+Description=Emberwick family game
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# change these three lines to your user and to the folder where this file is
+User=emberwick
+WorkingDirectory=/opt/emberwick/game
+ExecStart=/usr/bin/node server/index.js
+Environment=PORT=8080
+# saved games and voice recordings stay outside the program, so an update never touches them
+Environment=DATA_DIR=/var/lib/emberwick
+Environment=VOICE_DIR=/var/lib/emberwick-voice
+StateDirectory=emberwick
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

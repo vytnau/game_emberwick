@@ -1,0 +1,217 @@
+[
+ {
+  "id": "c1.intro",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c1.mitten",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c1.prints",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c1.dark",
+  "speaker": "narrator",
+  "shownTo": "keeper"
+ },
+ {
+  "id": "c1.giggle",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c1.wave",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c1.puff",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c1.light",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c1.exit",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.intro",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.child",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c2.keeper",
+  "speaker": "narrator",
+  "shownTo": "keeper"
+ },
+ {
+  "id": "c2.yes",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.no",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.sleeper",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.peach",
+  "speaker": "peach",
+  "shownTo": "all"
+ },
+ {
+  "id": "c2.exit",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c3.intro",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c3.child",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c3.keeper",
+  "speaker": "narrator",
+  "shownTo": "keeper"
+ },
+ {
+  "id": "c3.moth",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c3.book",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c3.book2",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c3.light",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c4.intro",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c4.keeper",
+  "speaker": "narrator",
+  "shownTo": "keeper"
+ },
+ {
+  "id": "c4.child",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c4.again",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c4.good",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c4.nell",
+  "speaker": "nell",
+  "shownTo": "all"
+ },
+ {
+  "id": "c4.light",
+  "speaker": "nell",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.ivo",
+  "speaker": "ivo",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.ivo2",
+  "speaker": "ivo",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.nell",
+  "speaker": "nell",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.hug",
+  "speaker": "ivo",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.keeper",
+  "speaker": "narrator",
+  "shownTo": "keeper"
+ },
+ {
+  "id": "c5.child",
+  "speaker": "narrator",
+  "shownTo": "helper"
+ },
+ {
+  "id": "c5.all",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.awake",
+  "speaker": "narrator",
+  "shownTo": "all"
+ },
+ {
+  "id": "c5.party",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "idle.1",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "idle.2",
+  "speaker": "puff",
+  "shownTo": "all"
+ },
+ {
+  "id": "idle.3",
+  "speaker": "puff",
+  "shownTo": "all"
+ }
+]
