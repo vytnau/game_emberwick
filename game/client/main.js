@@ -221,7 +221,7 @@ function frame(now) {
   if (!foggy(time)) return;
   screens(time);
   const inRoom = local.stage === 'game' && state.screen === 'play' && !!own();
-  if (inRoom && world.key !== 'c' + state.ch) { world.view.newChapter(); predictor.reset(); }
+  if (inRoom && world.key !== 'c' + state.ch) { world.view.newChapter(state.ch); predictor.reset(); }
   world.show(inRoom ? 'c' + state.ch : null);
   viewBox.hidden = !inRoom;
   if (!inRoom) {

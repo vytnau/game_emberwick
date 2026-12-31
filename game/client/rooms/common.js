@@ -24,9 +24,9 @@ export const lowLights = scene => low => scene.traverse(o => {
   if (o.isPointLight && (o.castShadow || o.userData.shadow)) {
     o.userData.shadow = true;
     o.castShadow = !low;
-    // the room's own shadows are drawn once
+    // the room's own shadows are drawn once: a change of quality keeps the ones already drawn
     o.shadow.autoUpdate = false;
-    o.shadow.needsUpdate = true;
+    if (!o.shadow.map) o.shadow.needsUpdate = true;
   }
   if (o.isDirectionalLight && o.castShadow) {
     const size = low ? 1024 : 2048;

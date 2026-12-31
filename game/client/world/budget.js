@@ -8,7 +8,7 @@ export const LOW_PIXELS = 1600 * 900;
 export function pixelRatio(width, height, deviceRatio, level) {
   const area = Math.max(1, width * height), device = deviceRatio || 1;
   if (level >= 5) return Math.min(device, 1, Math.sqrt(LOW_PIXELS / area));
-  if (level >= 3) return 1;
+  if (level >= 3) return Math.min(device, 1);
   return Math.min(device, 2, Math.max(1, Math.sqrt(MAX_PIXELS / area)));
 }
 

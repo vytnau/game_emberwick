@@ -28,7 +28,7 @@ export function createRenderer(container) {
   container.appendChild(renderer.domElement);
   const stats = { calls: 0, triangles: 0 };
   let room = null, camera = null, composer = null, level = 0, auto = true, width = 1, height = 1, slow = 0;
-  let ratio = 1, samples = 0, frame = 0;
+  let ratio = 1, samples = 0, frame = 0, chapter = null;
 
   const measure = () => {
     ratio = pixelRatio(width, height, window.devicePixelRatio, level);
@@ -100,6 +100,11 @@ export function createRenderer(container) {
       fit();
       build();
     },
+    // no room on screen: let go of it and of the pictures it was drawn into
+    clearRoom() {
+      room = camera = null;
+      build();
+    },
     resize(w, h) {
       width = Math.max(1, w); height = Math.max(1, h);
       fit();
@@ -130,8 +135,12 @@ export function createRenderer(container) {
       build();
       return true;
     },
-    // a new chapter tries one step better, not the best again: a slow machine would stutter every time
-    newChapter() { if (auto) { level = Math.max(0, level - 1); slow = 0; } },
+    // Another chapter tries one step better, not the best again: a slow machine would stutter every time.
+    // Coming back to the same chapter keeps the step.
+    newChapter(next) {
+      if (auto && next !== chapter) { level = Math.max(0, level - 1); slow = 0; }
+      chapter = next;
+    },
     render(dt) {
       if (!composer) return;
       // moving shadows are redrawn every other picture

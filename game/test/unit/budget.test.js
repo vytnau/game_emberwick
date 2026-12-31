@@ -10,6 +10,7 @@ test('a dense or huge screen does not draw more pixels than the budget', () => {
   assert.ok(laptop > 1 && 1440 * 900 * laptop * laptop <= MAX_PIXELS + 1, `laptop ratio ${laptop}`);
   assert.equal(pixelRatio(3840, 2160, 2, 0), 1, 'never blurrier than the screen at high quality');
   assert.equal(pixelRatio(1440, 900, 2, 3), 1);
+  assert.equal(pixelRatio(1920, 1080, 0.8, 3), 0.8, 'a lower step never draws more than a better one');
   const low = pixelRatio(1920, 1080, 2, 5);
   assert.ok(Math.abs(1920 * 1080 * low * low - LOW_PIXELS) < 1, `low ratio ${low}`);
   assert.equal(pixelRatio(640, 360, 1, 5), 1);
