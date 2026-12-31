@@ -5,6 +5,7 @@ import { makeFogling } from '../world/fogling.js';
 import { ring } from '../rooms/common.js';
 import { pose } from './pose.js';
 import { floorY } from '../../shared/layout/rooms.js';
+import { release } from '../world/merge.js';
 
 const turnTo = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 
@@ -33,6 +34,7 @@ export function createActors() {
     if (!a) return;
     group.remove(a.figure.group, a.halo);
     a.figure.body.remove(a.carried);
+    release(a.figure.group);
     people.delete(id);
   }
 
@@ -69,7 +71,7 @@ export function createActors() {
   function updatePuff(state, chapter, peek, t, dt, low) {
     if (!state) { if (puff) puff.group.visible = false; return; }
     if (!puff || puffLow !== low) {
-      if (puff) group.remove(puff.group);
+      if (puff) { group.remove(puff.group); release(puff.group); }
       puffLow = low;
       puff = makeFogling('mint', { tufts: low ? 600 : 1800, size: 0.95 });
       puff.x = state.x; puff.z = state.z; puff.facing = state.facing;

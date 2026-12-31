@@ -1,6 +1,7 @@
 // The browser game: it draws what the server says and sends what the player does.
 import { connect } from './net.js';
 import { createWorld } from './world/world.js';
+import { createFrameLimit } from './world/budget.js';
 import { createPredictor, createSmoother } from './predict.js';
 import { createInput } from './input.js';
 import { createUi } from './ui/ui.js';
@@ -211,14 +212,16 @@ function tags(body) {
   }));
 }
 
+const due = createFrameLimit(60);
 function frame(now) {
   requestAnimationFrame(frame);
+  if (!due(now)) return;
   const dt = Math.min(0.1, (now - last) / 1000), time = now / 1000;
   last = now;
   if (!foggy(time)) return;
   screens(time);
   const inRoom = local.stage === 'game' && state.screen === 'play' && !!own();
-  if (inRoom && world.key !== 'c' + state.ch) { world.view.newChapter(); predictor.reset(); }
+  if (inRoom && world.key !== 'c' + state.ch) { world.view.newChapter(state.ch); predictor.reset(); }
   world.show(inRoom ? 'c' + state.ch : null);
   viewBox.hidden = !inRoom;
   if (!inRoom) {
@@ -250,7 +253,7 @@ function ambience(body) {
 }
 requestAnimationFrame(frame);
 addEventListener('resize', () => world.resize(innerWidth, innerHeight));
-onSetting((key, value) => { if (key === 'quality') world.view.setQuality(value); });
-if (settings.quality !== 'auto') world.view.setQuality(settings.quality);
+onSetting((key, value) => { if (key === 'quality') world.setQuality(value); });
+if (settings.quality !== 'auto') world.setQuality(settings.quality);
 
 globalThis.__emberwickTest?.({ state, send, world, local, audio, voice, me: () => me, onEvent: f => listeners.push(f) });

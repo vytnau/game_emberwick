@@ -29,17 +29,26 @@ export function createWorld(container) {
     key = name;
     if (room) { room.scene.remove(actors.group, effects.group, help); effects.clear(); disposeRoom(room.scene); }
     room = null;
-    if (!name) return;
+    if (!name) return view.clearRoom();
     detail.low = view.low;
     room = ROOMS[name]();
     mergeStatic(room.scene);
     sprites = spriteLayer(room.scene);
     follow.set(...room.look);
     view.setRoom(room);
+    // frame() updates positions once; without this every render pass would do it again
+    room.scene.matrixWorldAutoUpdate = false;
+    room.scene.updateMatrixWorld();
     // room shadows are drawn once before anyone walks in
-    room.scene.traverse(o => { if (o.isPointLight && o.castShadow) { o.shadow.autoUpdate = false; o.shadow.needsUpdate = true; } });
     view.render(0);
     room.scene.add(actors.group, effects.group, help);
+  }
+  // A lamp shadow still missing is drawn once and then kept, so everything that moves steps out for it.
+  function drawStill() {
+    const hidden = [];
+    room.scene.traverse(o => { if (o.userData.dynamic && o.visible) { o.visible = false; hidden.push(o); } });
+    view.render(0);
+    hidden.forEach(o => { o.visible = true; });
   }
 
   return {
@@ -50,6 +59,10 @@ export function createWorld(container) {
     get room() { return room; },
     get size() { return size; },
     resize(w, h) { size = [w, h]; view.resize(w, h); },
+    setQuality(choice) {
+      view.setQuality(choice);
+      if (room) drawStill();
+    },
     // state: what the room should look like; me: {x, z} of the own player for the camera
     frame(state, me, dt, t) {
       if (!room) return;

@@ -22,14 +22,14 @@
 | `shared/layout/rooms.js` | Room measurements and where one can walk |
 | `shared/protocol.js` | Messages between browser and server |
 | `client/main.js` | Browser entry: screens, input, frame loop |
-| `client/world/` | 3D drawing kit, renderer, characters, effects |
+| `client/world/` | 3D drawing kit, renderer and its pixel and frame budget, characters, effects |
 | `client/rooms/` | One file per room |
 | `client/actors/` | Players and Puff, and their movement animations |
 | `client/ui/` | Menus, in-game controls, story book |
 | `client/audio/`, `client/voice.js` | Generated sounds and music, spoken lines |
 | `content/` | Texts in Lithuanian and English, line list, fonts |
 | `voice/` | The family's own recordings |
-| `test/unit/`, `test/e2e/` | Tests (rules and server; real browsers) |
+| `test/unit/`, `test/e2e/` | Tests (rules, server and picture budget; real browsers, also memory and idle work) |
 | `Dockerfile`, `emberwick.service`, `build.js` | Image, systemd unit, browser build |
 | `README.md`, `REPORT.md`, `PROGRESS.md`, `DECISIONS.md`, `BLOCKERS.md` | Running it, and the record of the work |
 

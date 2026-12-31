@@ -43,14 +43,23 @@ export function spriteLayer(scene) {
       v.setFromMatrixPosition(o.matrixWorld);
       s.setFromMatrixScale(o.matrixWorld);
       if (d.drift !== undefined) v.x += Math.sin(time * 0.07 + d.drift) * 0.7;
-      b.pos.array.set([v.x, v.y, v.z], b.n * 3);
-      b.shape.array.set([d.sx * s.x, d.sy * s.y, d.rotation || 0], b.n * 3);
-      b.color.array.set([d.color.r, d.color.g, d.color.b, d.opacity], b.n * 4);
+      // written number by number: this runs for every sparkle on every picture, so no new arrays
+      let i = b.n * 3;
+      const pos = b.pos.array, shape = b.shape.array, color = b.color.array;
+      pos[i] = v.x; pos[i + 1] = v.y; pos[i + 2] = v.z;
+      shape[i] = d.sx * s.x; shape[i + 1] = d.sy * s.y; shape[i + 2] = d.rotation || 0;
+      i = b.n * 4;
+      color[i] = d.color.r; color[i + 1] = d.color.g; color[i + 2] = d.color.b; color[i + 3] = d.opacity;
       b.n++;
     });
     for (const b of Object.values(batches)) {
       b.geometry.instanceCount = b.n;
-      b.pos.needsUpdate = b.shape.needsUpdate = b.color.needsUpdate = true;
+      for (const a of [b.pos, b.shape, b.color]) {
+        // send only the part in use to the graphics card
+        a.clearUpdateRanges();
+        if (b.n) a.addUpdateRange(0, b.n * a.itemSize);
+        a.needsUpdate = b.n > 0;
+      }
     }
   }
   return { update };
