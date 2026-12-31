@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.0] - 2026-12-31
+
+### Added
+- "Main menu" button on the pause screen. The game is kept, and the character is free to be picked again.
+
 ## [0.2.0] - 2026-12-30
 
 ### Added

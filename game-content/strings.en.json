@@ -26,6 +26,7 @@
   "ui.graphics.auto": "Automatic",
   "ui.graphics.high": "Beautiful",
   "ui.graphics.low": "Fast",
+  "ui.menu": "Main menu",
   "ui.newgame": "Start from the beginning",
   "ui.newgame.ask": "Start again? The saved game will be replaced.",
   "ui.yes": "Yes",

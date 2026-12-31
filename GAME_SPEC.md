@@ -450,7 +450,7 @@ Copy sizes, colors, and icons from `designs/html/`. The numbers are for 1920×10
 | Big button | bottom right, helper only | 208 px, gold, icon changes |
 | Three spells | bottom right, keepers only | The chosen spell is bigger and gold. Spells not learned yet are empty rings |
 | "Read aloud" line | above the speech bar, keepers only | When a line is for the helper: small text with a speaker icon |
-| Gear | below the lights | Opens the pause screen: resume, language, sound, music, read aloud, picture quality, start from the beginning |
+| Gear | below the lights | Opens the pause screen: resume, language, sound, music, read aloud, picture quality, main menu (the game is kept, the character is free again), start from the beginning |
 
 - **Fonts:** Grenze for titles and speech, Alegreya Sans for everything else. Both are in `game-content/fonts/` with Lithuanian letters
 - **Style:** dark sea-green plates, light text, gold only for what is active or next. No other accent colors
@@ -539,7 +539,7 @@ game/
 | `walkTo` | `x`, `z` | Click or touch on the floor |
 | `act` | `n` | Main action (the big button) |
 | `cast` | `n`, `spell`, `target` | Spell on an object id |
-| `ui` | `do` | `go`, `skip`, `again`, `newGame` |
+| `ui` | `do` | `go`, `skip`, `again`, `newGame`, `menu` |
 | `ping` | `at` | Every 2 s |
 
 **Server to client:**

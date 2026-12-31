@@ -154,6 +154,8 @@ function apply(s, input) {
   if (!p) return;
   if (input.t === 'leave') { p.connected = false; p.dir = null; p.path = []; p.pending = null; p.vx = p.vz = 0; release(p); return; }
   if (input.t === 'join') { p.connected = true; return; }
+  // back to the main menu: the character is free again, the game stays as it is
+  if (input.t === 'ui' && input.do === 'menu') { s.players = s.players.filter(x => x !== p); return; }
   if (input.t === 'ui') {
     if (input.do === 'skip') skipLine(s);
     if (input.do === 'go' && s.screen === 'map') startChapter(s, s.finished + 1);

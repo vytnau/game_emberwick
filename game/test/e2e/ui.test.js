@@ -78,6 +78,26 @@ test('touch alone can choose, walk and pause, and buttons are big enough', { tim
   await page.context().close();
 });
 
+test('the pause screen leads back to the main menu and the game can be continued', { timeout: 180000 }, async () => {
+  const page = await env.open();
+  await join_(page, 'ada');
+  const has = () => env.server.room.state.players.some(p => p.char === 'ada');
+  await page.click('.gear');
+  await page.click('.pause .menu-back');
+  await page.waitForSelector('.screen.title');
+  await page.waitForSelector('.screen.pause', { state: 'detached' });
+  assert.equal(await page.textContent('.title .play span'), en['ui.continue']);
+  assert.equal(await page.textContent('.version'), label);
+  await page.waitForTimeout(500);
+  assert.equal(has(), false);
+  await page.click('.title .settings');
+  assert.equal(await page.$('.pause .menu-back'), null, 'no way to the menu from the menu');
+  await page.click('.pause .gold.wide');
+  await join_(page, 'ada');
+  assert.equal(has(), true);
+  await page.context().close();
+});
+
 test('nothing is asked from any other address', () => {
   assert.deepEqual(env.outside, []);
   assert.deepEqual(env.errors, []);
